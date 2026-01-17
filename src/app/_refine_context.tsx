@@ -11,6 +11,7 @@ import { Toaster } from "@/components/refine-ui/notification/toaster";
 import { useNotificationProvider } from "@/components/refine-ui/notification/use-notification-provider";
 import { ThemeProvider } from "@/components/refine-ui/theme/theme-provider";
 import { dataProvider } from "@providers/data-provider";
+import { BookOpen, Home } from "lucide-react";
 
 type RefineContextProps = {
   children: React.ReactNode;
@@ -30,6 +31,19 @@ export const RefineContext = ({ children }: RefineContextProps) => {
             syncWithLocation: true,
             warnWhenUnsavedChanges: true,
           }}
+           resources={[
+    {
+      name: "dashboard",
+      list: "/", // http://localhost:3000/my-products
+      meta: {label: "Home", icon: <Home/> },
+    },
+    {
+      name: 'subjects',
+      list: '/subjects',
+      create: '/subjects/create',
+      meta: {label: "Subjects", icon: <BookOpen/> },
+    }
+  ]}
         >
           {children}
           <Toaster />

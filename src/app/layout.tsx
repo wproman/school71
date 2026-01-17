@@ -1,3 +1,5 @@
+
+import { Layout } from "@components/refine-ui/layout/layout";
 import type { Metadata } from "next";
 import React, { Suspense } from "react";
 import { RefineContext } from "./_refine_context";
@@ -19,7 +21,11 @@ export default async function RootLayout({
     <html lang="en">
       <body>
         <Suspense>
-          <RefineContext>{children}</RefineContext>
+          <RefineContext>
+            <Layout>
+            {children}
+            </Layout>
+            </RefineContext>
         </Suspense>
       </body>
     </html>
