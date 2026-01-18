@@ -1,7 +1,8 @@
+import SubjectsList from "@components/modules/subjects/list"
 
 const SubjectsPage = () => {
   return (
-    <div>SubjectsPage</div>
+    <SubjectsList/>
   )
 }
 
